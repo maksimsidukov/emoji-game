@@ -16,25 +16,7 @@
     <script src="./game.js" defer></script>
   </head>
   <body>
-    <header class="topbar">
-      <div class="shell topbar-inner">
-        <div class="brand">
-          <img src="./icons/icon-192.png" alt="" width="36" height="36">
-          <span>Эмодром</span>
-        </div>
-        <button class="install-button" id="install" type="button">
-          <span class="install-icon" aria-hidden="true"></span>
-          Установить
-        </button>
-      </div>
-    </header>
-
-    <main class="shell game">
-      <div class="intro">
-        <h1>Отправь эмодзи<br><span>в космос<span class="period">.</span></span></h1>
-        <p>Введи эмодзи с клавиатуры или выбери готовые. Запусти их на орбиту и попробуй поймать.</p>
-      </div>
-
+    <main class="game">
       <section class="stage" id="stage" aria-label="Поле полёта">
         <div class="orbit-art" aria-hidden="true">
           <i class="orbit orbit-outer"></i>
@@ -67,17 +49,6 @@
           <span class="preview-sparkles">✨</span>
         </div>
         <div class="flights" id="flights"></div>
-
-        <div class="stage-top">
-          <div class="stage-status"><span aria-hidden="true"></span><span id="stage-status">К запуску готово</span></div>
-          <div class="counter"><span class="counter-label">На орбите</span><strong id="flight-count">0</strong></div>
-        </div>
-        <div class="stage-bottom">
-          <p id="catch-hint" hidden>Нажми на эмодзи, чтобы поймать его</p>
-          <button class="clear-button" id="clear" type="button" aria-disabled="true">
-            <span aria-hidden="true">×</span> Очистить
-          </button>
-        </div>
       </section>
 
       <form class="composer" id="launch-form" novalidate>
@@ -90,31 +61,8 @@
           </button>
         </div>
         <p class="message" id="message" hidden></p>
-        <div class="presets" id="presets" role="group" aria-label="Готовые эмодзи">
-          <span class="presets-label" aria-hidden="true">Быстрый выбор</span>
-          <div class="preset-buttons">
-            <button type="button" aria-label="Добавить ракету">🚀</button>
-            <button type="button" aria-label="Добавить планету">🪐</button>
-            <button type="button" aria-label="Добавить пришельца">👾</button>
-            <button type="button" aria-label="Добавить искры">✨</button>
-            <button type="button" aria-label="Добавить летающую тарелку">🛸</button>
-            <button type="button" aria-label="Добавить луну">🌙</button>
-          </div>
-        </div>
         <p class="sr-only" role="status" id="announcement"></p>
       </form>
     </main>
-
-    <dialog class="install-dialog" id="install-dialog" aria-labelledby="install-title">
-      <form method="dialog">
-        <h2 id="install-title">Эмодром на iPhone</h2>
-        <ol>
-          <li>Открой игру в Safari и нажми «Поделиться».</li>
-          <li>Выбери «На экран “Домой”».</li>
-          <li>Включи «Открывать как веб-приложение», если есть такой переключатель, и нажми «Добавить».</li>
-        </ol>
-        <button class="launch-button" type="submit" autofocus>Понятно</button>
-      </form>
-    </dialog>
   </body>
 </html>

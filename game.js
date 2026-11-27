@@ -1,15 +1,10 @@
 const stage = document.querySelector("#stage");
 const flightLayer = document.querySelector("#flights");
 const preview = document.querySelector("#preview");
-const counter = document.querySelector("#flight-count");
-const stageStatus = document.querySelector("#stage-status");
-const catchHint = document.querySelector("#catch-hint");
-const clear = document.querySelector("#clear");
 const form = document.querySelector("#launch-form");
 const input = document.querySelector("#emoji-input");
 const message = document.querySelector("#message");
 const announcement = document.querySelector("#announcement");
-const presets = document.querySelector("#presets");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const touchPointer = matchMedia("(pointer: coarse)");
 
@@ -39,8 +34,8 @@ function findEmojis(value) {
 }
 
 function placeFlights(now) {
-  const widthRadius = stageWidth / 2 - 35;
-  const heightRadius = stageHeight / 2 - 78;
+  const widthRadius = stageWidth / 2 - 36;
+  const heightRadius = stageHeight / 2 - 42;
 
   for (const flight of flights) {
     const angle = reducedMotion.matches
@@ -68,12 +63,7 @@ function updateMotion() {
 }
 
 function updateField() {
-  const isFlying = flights.length > 0;
-  counter.textContent = flights.length;
-  stageStatus.textContent = isFlying ? "В полёте" : "К запуску готово";
-  catchHint.hidden = !isFlying;
-  preview.hidden = isFlying;
-  clear.setAttribute("aria-disabled", String(!isFlying));
+  preview.hidden = flights.length > 0;
   updateMotion();
 }
 
@@ -161,29 +151,6 @@ form.addEventListener("submit", (event) => {
 
 input.addEventListener("input", hideMessage);
 
-presets.addEventListener("click", (event) => {
-  const button = event.target.closest("button");
-  if (!button) return;
-
-  const emoji = button.textContent;
-  const start = input.selectionStart;
-  const end = input.selectionEnd;
-  if (input.value.length - (end - start) + emoji.length > input.maxLength) return;
-
-  input.setRangeText(emoji, start, end, "end");
-  hideMessage();
-});
-
-clear.addEventListener("click", () => {
-  if (!flights.length) return;
-
-  flights.length = 0;
-  nextId = 0;
-  flightLayer.replaceChildren();
-  updateField();
-  announcement.textContent = "Орбита очищена.";
-});
-
 new ResizeObserver(() => {
   stageWidth = stage.clientWidth;
   stageHeight = stage.clientHeight;
@@ -191,29 +158,6 @@ new ResizeObserver(() => {
 }).observe(stage);
 
 reducedMotion.addEventListener("change", updateMotion);
-
-const install = document.querySelector("#install");
-const installDialog = document.querySelector("#install-dialog");
-let installPrompt;
-
-if (navigator.standalone) install.hidden = true;
-
-window.addEventListener("beforeinstallprompt", (event) => {
-  event.preventDefault();
-  installPrompt = event;
-});
-
-window.addEventListener("appinstalled", () => { install.hidden = true; });
-
-install.addEventListener("click", async () => {
-  if (installPrompt) {
-    const prompt = installPrompt;
-    installPrompt = undefined;
-    await prompt.prompt();
-  } else {
-    installDialog.showModal();
-  }
-});
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
