@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#11121c">
+    <meta name="description" content="Запускай эмодзи с клавиатуры и лови их на орбите.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Эмодром">
+    <title>Эмодром</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" type="image/png" href="./icons/icon-192.png">
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./game.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <div class="brand">
+          <img src="./icons/icon-192.png" alt="" width="36" height="36">
+          <span>Эмодром</span>
+        </div>
+        <button class="install-button" id="install" type="button">
+          <span class="install-icon" aria-hidden="true"></span>
+          Установить
+        </button>
+      </div>
+    </header>
+
+    <main class="shell game">
+      <div class="intro">
+        <h1>Отправь эмодзи<br><span>в космос<span class="period">.</span></span></h1>
+        <p>Введи эмодзи с клавиатуры или выбери готовые. Запусти их на орбиту и попробуй поймать.</p>
+      </div>
+
+      <section class="stage" id="stage" aria-label="Поле полёта">
+        <div class="orbit-art" aria-hidden="true">
+          <i class="orbit orbit-outer"></i>
+          <i class="orbit orbit-large"></i>
+          <i class="orbit orbit-middle"></i>
+          <i class="orbit orbit-small"></i>
+          <i class="orbit orbit-inner"></i>
+        </div>
+        <div class="stars" aria-hidden="true">
+          <i style="--x: 10%; --y: 32%"></i><i style="--x: 16%; --y: 73%"></i>
+          <i style="--x: 24%; --y: 13%"></i><i style="--x: 24%; --y: 61%"></i>
+          <i style="--x: 34%; --y: 30%"></i><i style="--x: 34%; --y: 83%"></i>
+          <i style="--x: 42%; --y: 12%"></i><i style="--x: 41%; --y: 67%"></i>
+          <i style="--x: 56%; --y: 35%"></i><i style="--x: 57%; --y: 84%"></i>
+          <i style="--x: 65%; --y: 26%"></i><i style="--x: 66%; --y: 77%"></i>
+          <i style="--x: 78%; --y: 67%"></i><i style="--x: 82%; --y: 18%"></i>
+          <i style="--x: 87%; --y: 44%"></i><i style="--x: 91%; --y: 77%"></i>
+          <b class="star-cross" style="--x: 12%; --y: 52%">✦</b>
+          <b class="star-cross" style="--x: 31%; --y: 24%">✧</b>
+          <b class="star-cross" style="--x: 76%; --y: 30%">✦</b>
+          <b class="star-cross" style="--x: 73%; --y: 82%">✧</b>
+          <b class="star-cross" style="--x: 88%; --y: 59%">✦</b>
+        </div>
+
+        <div class="preview" id="preview" aria-hidden="true">
+          <span class="preview-planet">🪐</span>
+          <span class="preview-rocket">🚀</span>
+          <span class="preview-alien">👾</span>
+          <span class="preview-comet">💫</span>
+          <span class="preview-sparkles">✨</span>
+        </div>
+        <div class="flights" id="flights"></div>
+
+        <div class="stage-top">
+          <div class="stage-status"><span aria-hidden="true"></span><span id="stage-status">К запуску готово</span></div>
+          <div class="counter"><span class="counter-label">На орбите</span><strong id="flight-count">0</strong></div>
+        </div>
+        <div class="stage-bottom">
+          <p id="catch-hint" hidden>Нажми на эмодзи, чтобы поймать его</p>
+          <button class="clear-button" id="clear" type="button" aria-disabled="true">
+            <span aria-hidden="true">×</span> Очистить
+          </button>
+        </div>
+      </section>
+
+      <form class="composer" id="launch-form" novalidate>
+        <div class="entry">
+          <label class="sr-only" for="emoji-input">Эмодзи</label>
+          <input id="emoji-input" name="emoji" type="text" placeholder="Введи эмодзи…" maxlength="512"
+            autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-describedby="message">
+          <button class="launch-button" type="submit">
+            <span class="bolt" aria-hidden="true"></span> Запустить
+          </button>
+        </div>
+        <p class="message" id="message" hidden></p>
+        <div class="presets" id="presets" role="group" aria-label="Готовые эмодзи">
+          <span class="presets-label" aria-hidden="true">Быстрый выбор</span>
+          <div class="preset-buttons">
+            <button type="button" aria-label="Добавить ракету">🚀</button>
+            <button type="button" aria-label="Добавить планету">🪐</button>
+            <button type="button" aria-label="Добавить пришельца">👾</button>
+            <button type="button" aria-label="Добавить искры">✨</button>
+            <button type="button" aria-label="Добавить летающую тарелку">🛸</button>
+            <button type="button" aria-label="Добавить луну">🌙</button>
+          </div>
+        </div>
+        <p class="sr-only" role="status" id="announcement"></p>
+      </form>
+    </main>
+
+    <dialog class="install-dialog" id="install-dialog" aria-labelledby="install-title">
+      <form method="dialog">
+        <h2 id="install-title">Эмодром на iPhone</h2>
+        <ol>
+          <li>Открой игру в Safari и нажми «Поделиться».</li>
+          <li>Выбери «На экран “Домой”».</li>
+          <li>Включи «Открывать как веб-приложение», если есть такой переключатель, и нажми «Добавить».</li>
+        </ol>
+        <button class="launch-button" type="submit" autofocus>Понятно</button>
+      </form>
+    </dialog>
+  </body>
+</html>
